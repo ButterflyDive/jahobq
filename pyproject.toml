@@ -1,0 +1,21 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# This repo is not an installable package – this file only bundles the
+# tool configuration (pytest, ruff). Projects under projects/ each get
+# their own pyproject.toml later.
+
+[tool.pytest.ini_options]
+testpaths = ["basics"]
+python_files = ["test_*.py"]
+addopts = "-ra --tb=short"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"test_*.py" = ["B011"]
